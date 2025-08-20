@@ -1,69 +1,78 @@
-// Sample products 
-const products = [{
-  id: 'p1',
-  name: 'Nike Air Zoom Pegasus',
-  description: 'Lightweight running shoes with responsive cushioning for smooth rides.',
-  price: 120,
-  oldPrice: 150,
-  image: '/images/2.jpg',
-  alt: 'Nike Air Zoom Pegasus running shoe'
-}, {
-  id: 'p2',
-  name: 'Adidas Ultraboost 22',
-  description: 'Boost cushioning provides a comfortable and energy-returning ride.',
-  price: 180,
-  oldPrice: 210,
-  image: '/images/3.jpg',
-  alt: 'Adidas Ultraboost'
-}, {
-  id: 'p3',
-  name: 'Puma Future Rider',
-  description: 'Classic retro design combined with modern comfort and durability.',
-  price: 90,
-  oldPrice: 110,
-  image: '/images/4.jpg',
-  alt: 'Puma Future Rider'
-}, {
-  id: 'p4',
-  name: 'Reebok Nano X2',
-  description: 'Cross-training shoe designed for durability and support in high-intensity workouts.',
-  price: 130,
-  oldPrice: 150,
-  image: '/images/5.jpg',
-  alt: 'Reebok Nano X2'
-}, {
-  id: 'p5',
-  name: 'New Balance 990v5',
-  description: 'Premium cushioning and stability with a sleek design for everyday wear.',
-  price: 175,
-  oldPrice: 200,
-  image: '/images/6.jpg',
-  alt: 'New Balance 990v5'
-}, {
-  id: 'p6',
-  name: 'Nike Air Max 270',
-  description: 'Eye-catching design with Max Air unit in the heel for superior comfort.',
-  price: 150,
-  oldPrice: 180,
-  image: '/images/7.jpg',
-  alt: 'Nike Air Max 270'
-}, {
-  id: 'p7',
-  name: 'ASICS Gel-Kayano 28',
-  description: 'Supportive running shoe engineered to reduce fatigue and increase stability.',
-  price: 160,
-  oldPrice: 185,
-  image: '/images/8.jpg',
-  alt: 'ASICS Gel-Kayano 28'
-}, {
-  id: 'p8',
-  name: 'Under Armour Charged Rogue',
-  description: 'Lightweight and durable shoe designed for running with responsive cushioning.',
-  price: 110,
-  oldPrice: 130,
-  image: '/images/9.jpg',
-  alt: 'Under Armour Charged Rogue'
-}];
+const products = [
+  {
+    id: 'p1',
+    name: 'Nike Air Zoom Pegasus',
+    description: 'Lightweight running shoes with responsive cushioning for smooth rides.',
+    price: 120,
+    oldPrice: 150,
+    image: 'images/2.jpg',   // ✅ without /
+    alt: 'Nike Air Zoom Pegasus running shoe'
+  },
+  {
+    id: 'p2',
+    name: 'Adidas Ultraboost 22',
+    description: 'Boost cushioning provides a comfortable and energy-returning ride.',
+    price: 180,
+    oldPrice: 210,
+    image: 'images/3.jpg',
+    alt: 'Adidas Ultraboost'
+  },
+  {
+    id: 'p3',
+    name: 'Puma Future Rider',
+    description: 'Classic retro design combined with modern comfort and durability.',
+    price: 90,
+    oldPrice: 110,
+    image: 'images/4.jpg',
+    alt: 'Puma Future Rider'
+  },
+  {
+    id: 'p4',
+    name: 'Reebok Nano X2',
+    description: 'Cross-training shoe designed for durability and support in high-intensity workouts.',
+    price: 130,
+    oldPrice: 150,
+    image: 'images/5.jpg',
+    alt: 'Reebok Nano X2'
+  },
+  {
+    id: 'p5',
+    name: 'New Balance 990v5',
+    description: 'Premium cushioning and stability with a sleek design for everyday wear.',
+    price: 175,
+    oldPrice: 200,
+    image: 'images/6.jpg',
+    alt: 'New Balance 990v5'
+  },
+  {
+    id: 'p6',
+    name: 'Nike Air Max 270',
+    description: 'Eye-catching design with Max Air unit in the heel for superior comfort.',
+    price: 150,
+    oldPrice: 180,
+    image: 'images/7.jpg',
+    alt: 'Nike Air Max 270'
+  },
+  {
+    id: 'p7',
+    name: 'ASICS Gel-Kayano 28',
+    description: 'Supportive running shoe engineered to reduce fatigue and increase stability.',
+    price: 160,
+    oldPrice: 185,
+    image: 'images/8.jpg',
+    alt: 'ASICS Gel-Kayano 28'
+  },
+  {
+    id: 'p8',
+    name: 'Under Armour Charged Rogue',
+    description: 'Lightweight and durable shoe designed for running with responsive cushioning.',
+    price: 110,
+    oldPrice: 130,
+    image: 'images/9.jpg',
+    alt: 'Under Armour Charged Rogue'
+  }
+];
+
 
 
 // State
