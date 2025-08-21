@@ -113,7 +113,10 @@
       </div>
     </div>
     
-    <!-- LOGIN SECTION -->
+<!-- Add Font Awesome CDN in head -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- LOGIN SECTION -->
 <section id="login" class="page active">
   <div class="max-w-md mx-auto">
     <div class="bg-white p-8 rounded-lg shadow-xl">
@@ -129,6 +132,23 @@
         </div>
         <button type="submit" class="btn-gradient w-full rounded py-2 font-semibold">Login</button>
       </form>
+
+      <!-- Social Login -->
+      <div class="mt-6">
+        <p class="text-center text-gray-600 mb-3">Or login with</p>
+        <div class="flex justify-center gap-4">
+          <a href="https://accounts.google.com" target="_blank" class="p-3 bg-red-500 text-white rounded-full shadow hover:bg-red-600">
+            <i class="fab fa-google text-xl"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="p-3 bg-blue-600 text-white rounded-full shadow hover:bg-blue-700">
+            <i class="fab fa-facebook-f text-xl"></i>
+          </a>
+          <a href="https://github.com" target="_blank" class="p-3 bg-gray-800 text-white rounded-full shadow hover:bg-gray-900">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+        </div>
+      </div>
+
       <div class="mt-4 text-center text-sm text-gray-600">
         Don’t have an account?
         <a href="#" id="show-register" class="text-orange-600 hover:underline">Register here</a>
@@ -161,6 +181,23 @@
         </div>
         <button type="submit" class="btn-gradient w-full rounded py-2 font-semibold">Register</button>
       </form>
+
+      <!-- Social Register -->
+      <div class="mt-6">
+        <p class="text-center text-gray-600 mb-3">Or register with</p>
+        <div class="flex justify-center gap-4">
+          <a href="https://accounts.google.com" target="_blank" class="p-3 bg-red-500 text-white rounded-full shadow hover:bg-red-600">
+            <i class="fab fa-google text-xl"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="p-3 bg-blue-600 text-white rounded-full shadow hover:bg-blue-700">
+            <i class="fab fa-facebook-f text-xl"></i>
+          </a>
+          <a href="https://github.com" target="_blank" class="p-3 bg-gray-800 text-white rounded-full shadow hover:bg-gray-900">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+        </div>
+      </div>
+
       <div class="mt-4 text-center text-sm text-gray-600">
         Already have an account?
         <a href="#" id="show-login" class="text-orange-600 hover:underline">Login here</a>
@@ -191,7 +228,6 @@
   .page { display: none; }
   .page.active { display: block; }
 </style>
-
 
 
     <section id="blog" class="page max-w-5xl mx-auto space-y-12">

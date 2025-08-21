@@ -1,89 +1,137 @@
 :root {
   --accent: #ff7e00;
   --accent-2: #ffb347;
+  --dark: #0f0f0f;
+  --light: #ffffff;
+  --glass: rgba(255, 255, 255, 0.08);
 }
 
-/* Hero float */
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #ffcc70);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Animation */
 @keyframes floating {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
 }
+.animate-float { animation: floating 4s ease-in-out infinite; }
 
-.animate-float {
-  animation: floating 4s ease-in-out infinite;
-}
-
-/* Page show/hide */
+/* Page Transition */
 .page {
   display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-/* Buttons */
-.btn-gradient {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  color: white;
-  border: none;
-  padding: 0.6rem 1rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.btn-gradient:hover {
-  transform: translateY(-3px);
-}
-
-/* Cart */
-.cart-items-scroll {
-  max-height: 60vh;
-  overflow-y: auto;
-}
-
-.cart-items-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.cart-items-scroll::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 3px;
-}
-
-/* Inputs */
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 6px rgba(255, 126, 0, 0.15);
-}
-
-/* Reveal */
-.reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(30px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-
-.reveal.visible {
+.page.active {
+  display: block;
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Product */
-.product-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* Buttons - Premium */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(255, 126, 0, 0.25);
+}
+.btn-gradient:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(255, 126, 0, 0.4);
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+}
+.btn-gradient:active {
+  transform: scale(0.95);
 }
 
+/* Ripple Effect */
+.btn-gradient::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  top: 50%;
+  left: 50%;
+  transform: scale(0);
+  border-radius: 50%;
+}
+.btn-gradient:active::after {
+  animation: ripple 0.6s linear;
+}
+@keyframes ripple {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(8); opacity: 0; }
+}
+
+/* Inputs */
+input, textarea {
+  background: var(--glass);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--dark);
+  transition: all 0.25s ease;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(255, 126, 0, 0.4);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255,126,0,0.3); }
+  50% { box-shadow: 0 0 20px rgba(255,126,0,0.6); }
+}
+
+/* Product Cards - Glassmorphism */
+.product-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  background: var(--glass);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--dark);
+}
 .product-card:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-10px) scale(1.05) rotateX(4deg) rotateY(4deg);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* Reveal on Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Modal */
@@ -91,38 +139,64 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: fadeIn 0.4s ease;
+}
+#product-modal.hidden { display: none; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-#product-modal.hidden {
-  display: none;
-}
-
+/* Swatch */
 .swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  border: 2px solid rgba(0, 0, 0, 0.08);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.1);
   cursor: pointer;
-  transition: transform 0.12s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-
+.swatch:hover {
+  transform: scale(1.15);
+}
 .swatch.selected {
-  transform: scale(1.12);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: scale(1.25);
+  box-shadow: 0 6px 20px rgba(255, 126, 0, 0.3);
 }
 
-.no-scroll {
-  overflow: hidden;
+/* Cart Scroll */
+.cart-items-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.cart-items-scroll::-webkit-scrollbar { width: 6px; }
+.cart-items-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--accent), var(--accent-2));
+  border-radius: 3px;
 }
 
+/* Nav */
 .nav-btn-active {
   color: var(--accent);
   border-bottom: 2px solid var(--accent);
   padding-bottom: 4px;
+  animation: navGlow 1.5s infinite alternate;
+}
+@keyframes navGlow {
+  from { text-shadow: 0 0 8px rgba(255,126,0,0.6); }
+  to { text-shadow: 0 0 18px rgba(255,126,0,1); }
 }
 
+/* Background */
+body {
+  background: var(--light); /* White background */
+  color: var(--dark);
+  font-family: "Poppins", sans-serif;
+  transition: background 0.5s ease;
+}
+
+/* Mobile Fix */
 @media (max-width: 640px) {
-  .max-h-80 {
-    max-height: 18rem;
-  }
+  .max-h-80 { max-height: 18rem; }
 }
