@@ -19,6 +19,7 @@
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
@@ -112,27 +113,86 @@
       </div>
     </div>
     
-     <section id="login" class="page">
+    <!-- LOGIN SECTION -->
+<section id="login" class="page active">
   <div class="max-w-md mx-auto">
     <div class="bg-white p-8 rounded-lg shadow-xl">
-      <h2 class="text-3xl font-bold text-center text-orange-600 mb-6">Login or Register</h2>
+      <h2 class="text-3xl font-bold text-center text-orange-600 mb-6">Login</h2>
       <form class="space-y-4">
         <div>
-          <label for="email" class="block font-semibold">Email</label>
-          <input type="email" id="email" class="w-full border rounded px-3 py-2" placeholder="email@example.com" required>
+          <label for="login-email" class="block font-semibold">Email</label>
+          <input type="email" id="login-email" class="w-full border rounded px-3 py-2" placeholder="email@example.com" required>
         </div>
         <div>
-          <label for="password" class="block font-semibold">Password</label>
-          <input type="password" id="password" class="w-full border rounded px-3 py-2" placeholder="********" required>
+          <label for="login-password" class="block font-semibold">Password</label>
+          <input type="password" id="login-password" class="w-full border rounded px-3 py-2" placeholder="********" required>
         </div>
         <button type="submit" class="btn-gradient w-full rounded py-2 font-semibold">Login</button>
       </form>
       <div class="mt-4 text-center text-sm text-gray-600">
-        Don't have an account? <a href="#" class="text-orange-600 hover:underline">Register here</a>
+        Don’t have an account?
+        <a href="#" id="show-register" class="text-orange-600 hover:underline">Register here</a>
       </div>
     </div>
   </div>
 </section>
+
+<!-- REGISTER SECTION -->
+<section id="register" class="page">
+  <div class="max-w-md mx-auto">
+    <div class="bg-white p-8 rounded-lg shadow-xl">
+      <h2 class="text-3xl font-bold text-center text-orange-600 mb-6">Create an Account</h2>
+      <form class="space-y-4">
+        <div>
+          <label for="reg-name" class="block font-semibold">Full Name</label>
+          <input type="text" id="reg-name" class="w-full border rounded px-3 py-2" placeholder="Your Name" required>
+        </div>
+        <div>
+          <label for="reg-email" class="block font-semibold">Email</label>
+          <input type="email" id="reg-email" class="w-full border rounded px-3 py-2" placeholder="email@example.com" required>
+        </div>
+        <div>
+          <label for="reg-password" class="block font-semibold">Password</label>
+          <input type="password" id="reg-password" class="w-full border rounded px-3 py-2" placeholder="********" required>
+        </div>
+        <div>
+          <label for="confirm-password" class="block font-semibold">Confirm Password</label>
+          <input type="password" id="confirm-password" class="w-full border rounded px-3 py-2" placeholder="********" required>
+        </div>
+        <button type="submit" class="btn-gradient w-full rounded py-2 font-semibold">Register</button>
+      </form>
+      <div class="mt-4 text-center text-sm text-gray-600">
+        Already have an account?
+        <a href="#" id="show-login" class="text-orange-600 hover:underline">Login here</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT TO SWITCH LOGIN <-> REGISTER -->
+<script>
+  const loginPage = document.getElementById("login");
+  const registerPage = document.getElementById("register");
+
+  document.getElementById("show-register").addEventListener("click", (e) => {
+    e.preventDefault();
+    loginPage.classList.remove("active");
+    registerPage.classList.add("active");
+  });
+
+  document.getElementById("show-login").addEventListener("click", (e) => {
+    e.preventDefault();
+    registerPage.classList.remove("active");
+    loginPage.classList.add("active");
+  });
+</script>
+
+<style>
+  .page { display: none; }
+  .page.active { display: block; }
+</style>
+
+
 
     <section id="blog" class="page max-w-5xl mx-auto space-y-12">
       <h2 class="text-4xl font-bold mb-10 text-center text-orange-600">Latest from our Blog</h2>
